@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Sidebar Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8f7f4;
+        }
+
+        .test-sidebar {
+            position: fixed;
+            left: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            /* No background, just floating text */
+        }
+
+        .test-label {
+            font-size: 12px;
+            color: #9b9b9b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        .test-line {
+            width: 80px;
+            height: 1px;
+            background: #d0d0d0;
+            margin: 8px 0 30px 0;
+            opacity: 0.6;
+        }
+
+        .test-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .test-menu li {
+            padding: 10px 0;
+            font-size: 15px;
+            color: #9b9b9b;
+            cursor: pointer;
+            position: relative;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .test-menu li.active {
+            color: #4a4a4a;
+            font-weight: 500;
+        }
+
+        .test-menu li.active::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 2px;
+            background: #6c757d;
+        }
+
+        .test-menu li:hover {
+            color: #6c757d;
+        }
+
+        .content {
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #2c3e50;
+        }
+
+        .gradient-bg {
+            position: absolute;
+            right: -200px;
+            top: -200px;
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #9dd9a7 0%, #7dd4b5 100%);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+
+    <div class="test-sidebar">
+        <div>
+            <div class="test-label">About Reflexlabs</div>
+            <div class="test-line"></div>
+        </div>
+        <ul class="test-menu">
+            <li class="active">Mission</li>
+            <li>Name</li>
+            <li>Team</li>
+            <li>Investors</li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <h1>Minimal Floating Sidebar</h1>
+        <p>The sidebar is now displaying as minimal floating text without any box or background!</p>
+        <p>Features:</p>
+        <ul>
+            <li>No background box - just floating text</li>
+            <li>Subtle gray colors that blend with the page</li>
+            <li>"About Reflexlabs" label with a thin line separator</li>
+            <li>Clean, minimal menu items</li>
+            <li>Small indicator line for the active section</li>
+        </ul>
+    </div>
+</body>
+</html>
